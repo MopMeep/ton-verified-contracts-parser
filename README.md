@@ -54,13 +54,32 @@ python3 parser.py --limit 200
 python3 parser.py --resume
 ```
 
+## Estimate TVL (Total Value Locked)
+
+Verified contracts are keyed by `code_hash` (not address), so TVL is estimated by
+scanning top on-chain accounts via the [TON Center API v3](https://toncenter.com)
+and matching their code hashes against our verified set:
+
+```bash
+# Scan top 5000 accounts by balance
+python3 scripts/tvl.py
+
+# Scan more accounts (needs a TON Center API key for higher rate limits)
+python3 scripts/tvl.py --limit 20000 --api-key <your-key>
+
+# Use a custom TON Center base URL
+python3 scripts/tvl.py --base-url https://testnet.toncenter.com/api/v3
+```
+
 ## Output (in `data/`)
 
 - `verified_contracts.json` — full contract records
 - `verified_contracts.csv` — flattened records (one row per contract)
 - `statistics.json` — aggregate counts by language/version
-- `history.json` — verification history timeline
+- `history.json` — verification history timeline (with `--history-only`)
 - `progress.json` — resume state (last offset + count fetched)
+- `tvl.json` — per-code-hash TVL breakdown (from `scripts/tvl.py`)
+- `tvl_summary.md` — human-readable TVL summary
 
 ## Data freshness
 
