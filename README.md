@@ -67,8 +67,8 @@ python3 scripts/tvl.py
 # Scan more accounts (needs a TON Center API key for higher rate limits)
 python3 scripts/tvl.py --limit 20000 --api-key <your-key>
 
-# Use a custom TON Center base URL
-python3 scripts/tvl.py --base-url https://testnet.toncenter.com/api/v3
+# Merge balance data into all contracts and produce a full CSV
+python3 scripts/merge_balances.py
 ```
 
 ## Output (in `data/`)
@@ -81,6 +81,8 @@ python3 scripts/tvl.py --base-url https://testnet.toncenter.com/api/v3
 - `tvl.json` — per-code-hash TVL breakdown (from `scripts/tvl.py`)
 - `tvl.csv` — same TVL breakdown in CSV form
 - `tvl_summary.md` — human-readable TVL summary
+- `verified_contracts_with_balances.csv` — **all 1,715 contracts with balances** (from `scripts/merge_balances.py`)
+- `verified_contracts_with_balances.json` — same, in JSON
 
 ## Data freshness
 
