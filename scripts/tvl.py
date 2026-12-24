@@ -14,6 +14,7 @@ This script estimates how much TON is locked in verified contracts by:
 
 Output:
     data/tvl.json        -> per-code-hash TVL breakdown
+    data/tvl.csv         -> same breakdown in CSV form
     data/tvl_summary.md  -> human-readable summary
 
 Usage:
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 import base64
 import argparse
+import csv
 import json
 import sys
 import time
@@ -44,6 +46,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 CONTRACTS_JSON = DATA_DIR / "verified_contracts.json"
 TVL_JSON = DATA_DIR / "tvl.json"
+TVL_CSV = DATA_DIR / "tvl.csv"
 TVL_MD = DATA_DIR / "tvl_summary.md"
 
 TONCENTER_BASE = "https://toncenter.com/api/v3"
@@ -235,6 +238,29 @@ def save_tvl(result: dict[str, Any]) -> None:
     with open(TVL_JSON, "w") as f:
         json.dump(result, f, indent=2)
     print(f"Saved TVL data to {TVL_JSON}")
+
+    # CSV breakdown by code hash.
+    csv_rows = []
+    for item in result["by_code_hash"]:
+        eps = "; ".join(item["entrypoints"].keys())
+        langs = "; ".join(item["languages"].keys())
+        csv_rows.append({
+            "code_hash": item["code_hash"],
+            "address_count": item["address_count"],
+            "balance_nanotons": item["balance_nanotons"],
+            "balance_ton": item["balance_ton"],
+            "entrypoints": eps,
+            "languages": langs,
+        })
+    csv_fieldnames = [
+        "code_hash", "address_count", "balance_nanotons", "balance_ton",
+        "entrypoints", "languages",
+    ]
+    with open(TVL_CSV, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=csv_fieldnames)
+        writer.writeheader()
+        writer.writerows(csv_rows)
+    print(f"Saved TVL breakdown to {TVL_CSV}")
 
     # Human-readable summary.
     lines = []

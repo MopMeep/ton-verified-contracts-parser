@@ -79,6 +79,7 @@ python3 scripts/tvl.py --base-url https://testnet.toncenter.com/api/v3
 - `history.json` — verification history timeline (with `--history-only`)
 - `progress.json` — resume state (last offset + count fetched)
 - `tvl.json` — per-code-hash TVL breakdown (from `scripts/tvl.py`)
+- `tvl.csv` — same TVL breakdown in CSV form
 - `tvl_summary.md` — human-readable TVL summary
 
 ## Data freshness

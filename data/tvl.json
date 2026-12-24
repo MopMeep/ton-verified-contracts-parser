@@ -1,21 +1,21 @@
 {
   "scanned_accounts": 5000,
-  "matched_addresses": 2819,
+  "matched_addresses": 2818,
   "total_verified_contracts": 1715,
   "total_verified_code_hashes": 1715,
-  "matched_balance_nanotons": 3097903882525870235,
-  "matched_balance_ton": 3097903882.52587,
+  "matched_balance_nanotons": 3097904454237766725,
+  "matched_balance_ton": 3097904454.2377667,
   "by_code_hash": [
     {
       "code_hash": "6217f872c99fafcb870f2c11a362f59339be95095f70d00b9cff2f6dcd69d3dd",
       "address_count": 1,
-      "balance_nanotons": 1415565867271886460,
-      "balance_ton": 1415565867.2718863,
+      "balance_nanotons": 1415567269159800048,
+      "balance_ton": 1415567269.1598,
       "entrypoints": {
-        "elector-code.fc": 1415565867271886460
+        "elector-code.fc": 1415567269159800048
       },
       "languages": {
-        "func": 1415565867271886460
+        "func": 1415567269159800048
       }
     },
     {
@@ -33,37 +33,37 @@
     {
       "code_hash": "11acad7955844090f283bf238bc1449871f783e7cc0979408d3f4859483e8525",
       "address_count": 106,
-      "balance_nanotons": 199621887730449550,
-      "balance_ton": 199621887.73044953,
+      "balance_nanotons": 199617232518274556,
+      "balance_ton": 199617232.51827455,
       "entrypoints": {
-        "contracts/highload-wallet-v3.func": 199621887730449550
+        "contracts/highload-wallet-v3.func": 199617232518274556
       },
       "languages": {
-        "func": 199621887730449550
+        "func": 199617232518274556
       }
     },
     {
       "code_hash": "feb5ff6820e2ff0d9483e7e0d62c817d846789fb4ae580c878866d959dabd5c0",
       "address_count": 1676,
-      "balance_nanotons": 127271749741680699,
-      "balance_ton": 127271749.7416807,
+      "balance_nanotons": 127280358895795701,
+      "balance_ton": 127280358.8957957,
       "entrypoints": {
-        "wallet-v4-code.fc": 127271749741680699
+        "wallet-v4-code.fc": 127280358895795701
       },
       "languages": {
-        "func": 127271749741680699
+        "func": 127280358895795701
       }
     },
     {
       "code_hash": "20834b7b72b112147e1b2fb457b84e74d1a30f04f737d4f62a668e9552d2b72f",
-      "address_count": 853,
-      "balance_nanotons": 36464688704061672,
-      "balance_ton": 36464688.70406167,
+      "address_count": 852,
+      "balance_nanotons": 36459466335536040,
+      "balance_ton": 36459466.33553604,
       "entrypoints": {
-        "wallet_v5.fc": 36464688704061672
+        "wallet_v5.fc": 36459466335536040
       },
       "languages": {
-        "func": 36464688704061672
+        "func": 36459466335536040
       }
     },
     {
@@ -93,13 +93,13 @@
     {
       "code_hash": "eec5bbc25065628799468860d8fd48031585f649c32fa382c888ba48831625a3",
       "address_count": 1,
-      "balance_nanotons": 8168922301939852,
-      "balance_ton": 8168922.301939852,
+      "balance_nanotons": 8168922301939758,
+      "balance_ton": 8168922.301939758,
       "entrypoints": {
-        "nft-collection.fc": 8168922301939852
+        "nft-collection.fc": 8168922301939758
       },
       "languages": {
-        "func": 8168922301939852
+        "func": 8168922301939758
       }
     },
     {
@@ -165,13 +165,13 @@
     {
       "code_hash": "0ab1fc1ade2541a1467af5b71a8d43bc0fce6dde1c6af0b6f9961097faae2df6",
       "address_count": 1,
-      "balance_nanotons": 2419123673854204,
-      "balance_ton": 2419123.673854204,
+      "balance_nanotons": 2419511028672781,
+      "balance_ton": 2419511.028672781,
       "entrypoints": {
-        "contracts/pool.func": 2419123673854204
+        "contracts/pool.func": 2419511028672781
       },
       "languages": {
-        "func": 2419123673854204
+        "func": 2419511028672781
       }
     },
     {
@@ -189,13 +189,13 @@
     {
       "code_hash": "875fac5e08e5062f0f7c5c9f4c989607108e35a9ad88dc563e3e4fc7a3d3e75c",
       "address_count": 1,
-      "balance_nanotons": 1735431163070549,
-      "balance_ton": 1735431.163070549,
+      "balance_nanotons": 1735459044604313,
+      "balance_ton": 1735459.044604313,
       "entrypoints": {
-        "dedust/classic/ClassicNativeVault/main.fc": 1735431163070549
+        "dedust/classic/ClassicNativeVault/main.fc": 1735459044604313
       },
       "languages": {
-        "func": 1735431163070549
+        "func": 1735459044604313
       }
     },
     {
@@ -213,13 +213,13 @@
     {
       "code_hash": "9494d1cc8edf12f05671a1a9ba09921096eb50811e1924ec65c3c629fbb80812",
       "address_count": 14,
-      "balance_nanotons": 431679487686092,
-      "balance_ton": 431679.487686092,
+      "balance_nanotons": 431702501902371,
+      "balance_ton": 431702.501902371,
       "entrypoints": {
-        "highload-wallet-v2.fc": 431679487686092
+        "highload-wallet-v2.fc": 431702501902371
       },
       "languages": {
-        "func": 431679487686092
+        "func": 431702501902371
       }
     },
     {
