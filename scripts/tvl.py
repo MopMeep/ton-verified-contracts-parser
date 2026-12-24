@@ -149,6 +149,7 @@ def compute_tvl(
     base_url: str,
     api_key: str | None,
     limit: int,
+    verbose: bool = False,
 ) -> dict[str, Any]:
     """Match top accounts against verified code hashes and sum balances."""
     # Index verified contracts by code_hash.
@@ -195,6 +196,10 @@ def compute_tvl(
         matched_addresses += 1
         balance_nano = balance_map.get(addr, 0)
         matched_balance_nano += balance_nano
+
+        if verbose:
+            matched_by_hash = sum(1 for a in addresses if states.get(a, {}).get("code_hash") and b64_to_hex(states[a]["code_hash"]) == code_hash_hex)
+            print(f"  MATCH {addr} | {balance_nano/1e9:,.2f} TON | code_hash={code_hash_hex[:16]}... | matches_hash_count={matched_by_hash}", file=sys.stderr)
 
         entry = tvl_by_hash.setdefault(
             code_hash_hex,
@@ -301,10 +306,12 @@ def main() -> None:
                         help="TON Center API v3 API key (optional).")
     parser.add_argument("--base-url", type=str, default=TONCENTER_BASE,
                         help="TON Center API base URL.")
+    parser.add_argument("--verbose", action="store_true",
+                        help="Enable verbose logging of matched addresses.")
     args = parser.parse_args()
 
     contracts = load_verified_contracts()
-    result = compute_tvl(contracts, args.base_url, args.api_key, args.limit)
+    result = compute_tvl(contracts, args.base_url, args.api_key, args.limit, verbose=args.verbose)
     save_tvl(result)
 
     print(f"\nEstimated TVL: {result['matched_balance_ton']:,.2f} TON across {result['matched_addresses']} addresses")
